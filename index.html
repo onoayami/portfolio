@@ -780,7 +780,7 @@ function rng(seed){let r=seed;return()=>(r=(r*9301+49297)%233280)/233280;}
 const NL=7,TW=160,TH=512;
 const atlas=document.createElement('canvas');atlas.width=TW*NL;atlas.height=TH;
 const ag=atlas.getContext('2d');
-function rectCanvas(seed,zoned){
+function rectCanvas(seed,zoned,out){
   const cv=document.createElement('canvas');cv.width=TW;cv.height=TH;const g=cv.getContext('2d');const rnd=rng(seed);
   const n=2+Math.floor(rnd()*3);
   for(let i=0;i<n;i++){
@@ -796,11 +796,14 @@ function rectCanvas(seed,zoned){
     const fadeDown=rnd()<.6;
     gr.addColorStop(0,col+(fadeDown?'ff':'55'));gr.addColorStop(1,col+(fadeDown?'33':'ff'));
     g.globalAlpha=.5+rnd()*.25;g.fillStyle=gr;g.fillRect(x,y,w,h);
+    if(out)out.push({x,y,w,h,col,fadeDown,alpha:g.globalAlpha});
   }
   return cv;
 }
 const QS=new URLSearchParams(location.search);
 const LAYER_OP=+(QS.get('op')||.48);
+const THICK=+(QS.get('thick')??0.07);
+const TMIX=+(QS.get('tmix')||0.4);   // share of the printed rectangles that are slabs with a random thickness; the rest stay flat sheets
 const FADE=(QS.get('fade')||'0.08,0.24').split(',').map(Number);
 const sheetMats=[];
 for(let i=0;i<NL;i++){
@@ -809,10 +812,28 @@ for(let i=0;i<NL;i++){
   const m=new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:LAYER_OP,depthWrite:false,side:THREE.DoubleSide});
   if(ADD){m.blending=THREE.AdditiveBlending;if(MIX==='add2')m.opacity=.15;}
   if(MIX==='screen'){m.blending=THREE.CustomBlending;m.blendSrc=THREE.OneMinusDstColorFactor;m.blendDst=THREE.OneFactor;m.premultipliedAlpha=true;}
+  const zL=-W*.4+i*(W*.8/(NL-1));
+  if(THICK>0){
+    // each printed rectangle becomes a slab of its own, with a random thickness
+    const rs=[];rectCanvas(i*7+3,false,rs);const rr=rng(i*131+7);const sx=W*.88/TW,sy=H*.92/TH;
+    rs.forEach(r=>{
+      const c2=document.createElement('canvas');c2.width=4;c2.height=128;const g2=c2.getContext('2d');
+      const gr2=g2.createLinearGradient(0,0,0,128);gr2.addColorStop(0,r.col+(r.fadeDown?'ff':'55'));gr2.addColorStop(1,r.col+(r.fadeDown?'33':'ff'));
+      g2.globalAlpha=r.alpha;g2.fillStyle=gr2;g2.fillRect(0,0,4,128);
+      const tx=new THREE.CanvasTexture(c2);tx.colorSpace=THREE.SRGBColorSpace;
+      const mm=new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:LAYER_OP,depthWrite:false,side:THREE.DoubleSide});
+      sheetMats.push(mm);
+      const thick=rr()<TMIX,d=THICK*(.15+.85*rr());
+      const bx=new THREE.Mesh(thick?new THREE.BoxGeometry(r.w*sx,r.h*sy,d):new THREE.PlaneGeometry(r.w*sx,r.h*sy),mm);
+      bx.position.set(-W*.44+(r.x+r.w/2)*sx,H/2+H*.46-(r.y+r.h/2)*sy,zL);
+      bx.renderOrder=2;block.add(bx);
+    });
+  }else{
   sheetMats.push(m);
   const pl=new THREE.Mesh(new THREE.PlaneGeometry(W*.88,H*.92),m);
-  pl.position.set(0,H/2,-W*.4+i*(W*.8/(NL-1)));
+  pl.position.set(0,H/2,zL);
   pl.renderOrder=2;block.add(pl);
+  }
 }
 const atlasTex=new THREE.CanvasTexture(atlas);atlasTex.colorSpace=THREE.SRGBColorSpace;
 // 'db': the floor light is traced through the same rectangles, coloured by place (blue / cyan / amber)
