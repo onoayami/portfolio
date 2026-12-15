@@ -806,7 +806,9 @@ function rectCanvas(seed,zoned){
   }
   return cv;
 }
-const LAYER_OP=.42;
+const QS=new URLSearchParams(location.search);
+const LAYER_OP=+(QS.get('op')||.48);
+const FADE=(QS.get('fade')||'0.08,0.24').split(',').map(Number);
 const sheetMats=[];
 for(let i=0;i<NL;i++){
   const cv=rectCanvas(i*7+3);ag.drawImage(cv,i*TW,0);
@@ -1039,7 +1041,7 @@ function render(){
   // the printed sheets show only when looked at through the front or back; seen from the side they fade away
   {const dx=cam.position.x-block.position.x,dz=cam.position.z-block.position.z,dl=Math.hypot(dx,dz)||1;
    const c=Math.abs((dx*Math.sin(rot)+dz*Math.cos(rot))/dl);
-   const s=Math.min(1,Math.max(0,(c-.3)/.35)),f=s*s*(3-2*s);
+   const s=Math.min(1,Math.max(0,(c-FADE[0])/Math.max(.001,FADE[1]-FADE[0]))),f=s*s*(3-2*s);window.__face=c;
    sheetMats.forEach(m=>m.opacity=LAYER_OP*f);innerMat.uniforms.uFace.value=f;}
   floorMat.uniforms.uRot.value=rot;
   floorMat.uniforms.uLight.value=la;
