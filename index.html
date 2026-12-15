@@ -663,15 +663,25 @@ document.querySelectorAll('nav a[href^="#sec-"],.spmenu a[href^="#sec-"]').forEa
 const stage=document.querySelector('.stage'),intro=document.getElementById('intro'),motto=document.getElementById('motto'),hint=document.getElementById('hint');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const H=window.HERO={p:0,k:0,HIT:.2,lit:false,subs:[]};
+const HERO_MODE=new URLSearchParams(location.search).get('hero')||'left';   // PC: the name starts at mid-height on the left and rises to its place (also 'center' / 'fixed')
 const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 const clamp=x=>Math.min(1,Math.max(0,x));
 function update(){
   H.k=ease(clamp(H.p/H.HIT));
   const sh=innerHeight*(innerWidth/innerHeight>1.1?.12:.08);
-  intro.style.transform=`translateY(${-sh*H.k}px)`;
+  const wide=innerWidth>760;
+  if(wide&&HERO_MODE==='fixed'){intro.style.transform=`translateY(${-sh}px)`;}
+  else if(wide&&(HERO_MODE==='center'||HERO_MODE==='left')){
+    // the name starts in the middle of the screen and settles top-left as the block turns
+    const cs=intro.style.transform;intro.style.transform='none';const rg=document.createRange();rg.selectNodeContents(intro);const r0=rg.getBoundingClientRect();intro.style.transform=cs;
+    const dx=HERO_MODE==='left'?0:innerWidth/2-(r0.left+r0.width/2),dy=innerHeight/2-(r0.top+r0.height/2);
+    const m=ease(clamp(H.k*1.25));
+    intro.style.transform=`translate(${dx*(1-m)}px,${dy*(1-m)-sh*m}px)`;
+  }
+  else intro.style.transform=`translateY(${-sh*H.k}px)`;
   hint.style.opacity=H.p>.03?0:1;
   // drawing starts as the light begins to stretch toward the words
-  if(!H.lit&&(H.k>.08||reduce)){H.lit=true;motto.classList.add('on');}
+  if(!H.lit&&(H.k>((HERO_MODE==='center'||HERO_MODE==='left')&&innerWidth>760?.7:.08)||reduce)){H.lit=true;motto.classList.add('on');}
   H.subs.forEach(f=>f());
 }
 // the words are drawn by themselves once the name is up, and the page scrolls on freely
