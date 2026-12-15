@@ -153,6 +153,9 @@ html.below .timing{opacity:0;pointer-events:none}
 }
 @media(max-width:760px){.menu{position:relative;z-index:2;margin-top:-14vh;background:linear-gradient(transparent,var(--bg) 14vh)}}
 
+/* text always sits on top of the place patterns */
+.tex{z-index:0}
+:has(> .tex) > :not(.tex),:is(article,li):has(.tex) :is(h3,p,a,button,ul){position:relative;z-index:1}
 .tex{-webkit-mask:linear-gradient(90deg,#0000,#000 4px,#000 calc(100% - 4px),#0000),linear-gradient(#0000,#000 4px,#000 calc(100% - 4px),#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 4px,#000 calc(100% - 4px),#0000),linear-gradient(#0000,#000 4px,#000 calc(100% - 4px),#0000);mask-composite:intersect}
 .works:not([hidden]){display:flex}
 .works-btn[aria-expanded=true] svg{transform:rotate(45deg)}
