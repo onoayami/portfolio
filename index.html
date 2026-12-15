@@ -948,7 +948,8 @@ function render(){
   const tn=aimTan*(1+.9*(1-k));               // visible from the start, a little shorter, stretching to the words
   // at the moment of the hit, the printed sheets face the light, so their colours are cast whole
   const rotHit=Math.atan2(Math.cos(aimA),Math.sin(aimA))+.7;   // turned part-way so we also see the sheets
-  const rot=p<=HIT? rotHit-TURN*(1-k) : rotHit+(p-HIT)*.9;
+  // one steady counter-clockwise turn for the whole scroll: same speed before and after the words light up
+  const rot=rotHit+(p-HIT)*(TURN/HIT);
   block.rotation.y=rot;
   floorMat.uniforms.uRot.value=rot;
   floorMat.uniforms.uLight.value=la;
