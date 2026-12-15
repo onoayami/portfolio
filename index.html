@@ -807,12 +807,14 @@ function rectCanvas(seed,zoned){
   return cv;
 }
 const LAYER_OP=.42;
+const sheetMats=[];
 for(let i=0;i<NL;i++){
   const cv=rectCanvas(i*7+3);ag.drawImage(cv,i*TW,0);
   const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;
   const m=new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:LAYER_OP,depthWrite:false,side:THREE.DoubleSide});
   if(ADD){m.blending=THREE.AdditiveBlending;if(MIX==='add2')m.opacity=.15;}
   if(MIX==='screen'){m.blending=THREE.CustomBlending;m.blendSrc=THREE.OneMinusDstColorFactor;m.blendDst=THREE.OneFactor;m.premultipliedAlpha=true;}
+  sheetMats.push(m);
   const pl=new THREE.Mesh(new THREE.PlaneGeometry(W*.88,H*.92),m);
   pl.position.set(0,H/2,-W*.4+i*(W*.8/(NL-1)));
   pl.renderOrder=2;block.add(pl);
@@ -848,18 +850,18 @@ const glowFTex=new THREE.CanvasTexture(glowF);glowFTex.colorSpace=THREE.SRGBColo
 const glowSTex=new THREE.CanvasTexture(glowS);glowSTex.colorSpace=THREE.SRGBColorSpace;
 const innerMat=new THREE.ShaderMaterial({
   transparent:true,depthWrite:false,side:THREE.BackSide,
-  uniforms:{uF:{value:glowFTex},uS:{value:glowSTex},uW:{value:W},uH:{value:H}},
+  uniforms:{uF:{value:glowFTex},uS:{value:glowSTex},uW:{value:W},uH:{value:H},uFace:{value:1}},
   vertexShader:`varying vec3 vL,vWP,vWN;void main(){vL=position;vec4 w=modelMatrix*vec4(position,1.);vWP=w.xyz;vWN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`,
   fragmentShader:`
-  varying vec3 vL,vWP,vWN;uniform sampler2D uF,uS;uniform float uW,uH;
+  varying vec3 vL,vWP,vWN;uniform sampler2D uF,uS;uniform float uW,uH,uFace;
   vec3 rainbow(float t){return .5+.5*cos(6.2832*(t+vec3(0.,.33,.67)));}
   void main(){
     vec3 l=vL;float hx=uW*.5,hy=uH*.5;
     vec3 an=abs(l/vec3(hx,hy,hx));
     vec2 f;vec3 glow=vec3(0.);float ga=0.;
     float yv=l.y/uH+.5;
-    if(an.z>=an.x&&an.z>=an.y){f=vec2(l.x/hx,l.y/hy);vec4 t=texture2D(uF,vec2(l.x/uW+.5,yv));glow=t.rgb;ga=t.a;}
-    else if(an.x>=an.y){f=vec2(l.z/hx,l.y/hy);float u=(l.z/uW+.5)*.5+(l.x>0.?.5:0.);vec4 t=texture2D(uS,vec2(u,yv));glow=t.rgb;ga=t.a*.9;}
+    if(an.z>=an.x&&an.z>=an.y){f=vec2(l.x/hx,l.y/hy);vec4 t=texture2D(uF,vec2(l.x/uW+.5,yv));glow=t.rgb;ga=t.a*uFace;}
+    else if(an.x>=an.y){f=vec2(l.z/hx,l.y/hy);ga=0.;}
     else{f=vec2(l.x/hx,l.z/hx);ga=0.;}
     // distance to the wall's own edges (0 at the edge)
     vec2 e=1.-abs(f);float d=min(e.x*hx,e.y*(an.y>an.x&&an.y>an.z?hx:hy));
@@ -1034,6 +1036,11 @@ function render(){
   // one steady counter-clockwise turn for the whole scroll: same speed before and after the words light up
   const rot=rotHit+(p-HIT)*(TURN/HIT);
   block.rotation.y=rot;
+  // the printed sheets show only when looked at through the front or back; seen from the side they fade away
+  {const dx=cam.position.x-block.position.x,dz=cam.position.z-block.position.z,dl=Math.hypot(dx,dz)||1;
+   const c=Math.abs((dx*Math.sin(rot)+dz*Math.cos(rot))/dl);
+   const s=Math.min(1,Math.max(0,(c-.3)/.35)),f=s*s*(3-2*s);
+   sheetMats.forEach(m=>m.opacity=LAYER_OP*f);innerMat.uniforms.uFace.value=f;}
   floorMat.uniforms.uRot.value=rot;
   floorMat.uniforms.uLight.value=la;
   floorMat.uniforms.uTan.value=tn;
