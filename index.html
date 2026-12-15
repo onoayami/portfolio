@@ -34,7 +34,7 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){.loader span::before,.loader span::after,.loader p{animation:none}}
 html.ready .loader{opacity:0;visibility:hidden}
 html:not(.ready) :is(nav,.intro,.hint),html:not(.ready) :is(nav,.intro,.hint) *{animation-play-state:paused!important}
-@media(max-width:760px){html .stage{height:100vh;height:100svh}}
+html .stage{height:100vh;height:100svh}
 </style>
 <style>
 nav{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:24px clamp(16px,5vw,72px);animation:rise .6s ease-out .1s both}
@@ -674,19 +674,13 @@ function update(){
   if(!H.lit&&(H.k>.08||reduce)){H.lit=true;motto.classList.add('on');}
   H.subs.forEach(f=>f());
 }
-// on phones the words are drawn by themselves once the name is up, and the page scrolls on freely
-const phone=matchMedia('(max-width:760px)');
+// the words are drawn by themselves once the name is up, and the page scrolls on freely
 let auto=0;
 function onScroll(){
-  if(phone.matches){
-    H.p=H.HIT*auto+clamp(scrollY/innerHeight)*(1-H.HIT);
-  }else{
-    const max=Math.max(1,stage.offsetHeight-innerHeight);
-    H.p=clamp(scrollY/max);
-  }
+  H.p=H.HIT*auto+clamp(scrollY/innerHeight)*(1-H.HIT);   // scrolling on keeps the block turning at the same pace
   if(reduce)H.p=Math.max(H.p,H.HIT);
   update();
-  if(phone.matches&&auto>=1)hint.style.opacity=scrollY<10?1:0;
+  if(auto>=1)hint.style.opacity=scrollY<10?1:0;
 }
 function play(){
   if(reduce){auto=1;onScroll();return;}
@@ -705,10 +699,9 @@ function play(){
     dispatchEvent(new Event('resize'));
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       html.classList.add('ready');
-      if(phone.matches)play();
+      play();
     }));
   });
-  phone.addEventListener('change',()=>{if(phone.matches&&html.classList.contains('ready')&&auto<1)play();onScroll();});
 }
 document.querySelectorAll('.timing button').forEach(b=>b.addEventListener('click',()=>{
   H.HIT=+b.dataset.h;
