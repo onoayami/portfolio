@@ -784,10 +784,12 @@ edgeLines(1,1,0,0,4,edgeMat);
 edgeLines(.955,.98,0xffffff,.9,5);
 
 // inside: stacked clear sheets printed with rectangles of random size
-const MIX=new URLSearchParams(location.search).get('mix')||'db';
+const QS0=new URLSearchParams(location.search);
+const MIX=QS0.get('mix')||'db';
 // how the coloured sheets mix: 'now' see-through stack / 'add' additive / 'screen' / 'zone' colours grouped by place / 'pale' no navy in the sheets
 const SCREEN_LIGHT=MIX!=='now'&&MIX!=='zone'&&MIX!=='db';const ADD=MIX==='add'||MIX==='add2';
-const cols=(MIX==='pale'||MIX==='db')?['#5fcfe3','#ffc65a','#8fb3ff','#b9dcf5','#ffe36a','#a9c4ff']:['#34507e','#5fcfe3','#ffc65a','#8fb3ff','#b9dcf5','#ffe36a'];
+const SWAP=QS0.get('swap')!=='0',BARS=+(QS0.get('bars')??1);   // yellow and amber traded; slim blue bars each a little different (swap=0 / bars=0|2 to compare)   // mock-ups: swap=1 trades yellow and amber, bars=1|2 varies the slim blue bars
+const cols=(MIX==='pale'||MIX==='db')?(SWAP?['#5fcfe3','#ffe36a','#8fb3ff','#b9dcf5','#ffc65a','#a9c4ff']:['#5fcfe3','#ffc65a','#8fb3ff','#b9dcf5','#ffe36a','#a9c4ff']):['#34507e','#5fcfe3','#ffc65a','#8fb3ff','#b9dcf5','#ffe36a'];
 const ZONES=MIX==='zone2'?[['#8fb3ff','#a9c4ff'],['#5fcfe3','#b9dcf5'],['#ffc65a','#ffe36a']]:[['#34507e','#8fb3ff'],['#5fcfe3','#b9dcf5'],['#ffc65a','#ffe36a']];
 function rng(seed){let r=seed;return()=>(r=(r*9301+49297)%233280)/233280;}
 const NL=7,TW=160,TH=512;
@@ -802,9 +804,19 @@ function rectCanvas(seed,zoned,out){
     if(kind<.45){w=6+rnd()*14;h=140+rnd()*320;}        // slim and tall
     else if(kind<.8){w=24+rnd()*46;h=60+rnd()*200;}     // wide block
     else{w=50+rnd()*80;h=14+rnd()*40;}                  // low and wide
-    const x=rnd()*(TW-w),y=rnd()*(TH-h);
+    let x=rnd()*(TW-w),y=rnd()*(TH-h);
     const pick=rnd();
-    const col=(zoned||MIX==='zone'||MIX==='zone2')?(z=>z[Math.floor(pick*z.length)])(ZONES[Math.min(2,Math.floor((x+w/2)/TW*3))]):cols[Math.floor(pick*cols.length)];
+    let col=(zoned||MIX==='zone'||MIX==='zone2')?(z=>z[Math.floor(pick*z.length)])(ZONES[Math.min(2,Math.floor((x+w/2)/TW*3))]):cols[Math.floor(pick*cols.length)];
+    if(SWAP&&!zoned&&seed===3&&i===1)col='#ffd462';   // the large block at the back: a warmer yellow rather than amber
+    // slim blue bars: a little wobble in width, length and hue (blue to cyan) so they do not look cloned
+    if(BARS&&!zoned&&kind<.45&&(col==='#8fb3ff'||col==='#a9c4ff')){
+      const r2=rng(seed*97+i*13+5);r2();
+      const hues=BARS===2?['#5fcfe3','#7fd6ea','#8fb3ff','#6fc3f0']:['#7fd6ea','#8fb3ff','#9cc8f5','#a9c4ff'];
+      col=hues[Math.floor(r2()*hues.length)];
+      const k=BARS===2?1:.6;
+      w=Math.max(3,w*(1+(r2()-.5)*1.0*k));h=Math.min(TH-8,h*(1+(r2()-.5)*.6*k));
+      x=Math.min(TW-w,Math.max(0,x+(r2()-.5)*20*k));y=Math.min(TH-h,Math.max(0,y+(r2()-.5)*60*k));
+    }
     const gr=g.createLinearGradient(0,y,0,y+h);
     const fadeDown=rnd()<.6;
     gr.addColorStop(0,col+(fadeDown?'ff':'55'));gr.addColorStop(1,col+(fadeDown?'33':'ff'));
