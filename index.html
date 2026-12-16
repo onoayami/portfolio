@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<script>try{if(localStorage.getItem('ao-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio | 小野 彩水</title>
@@ -38,7 +39,7 @@ html .stage{height:100vh;height:100svh}
 </style>
 <style>
 nav{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:24px clamp(16px,5vw,72px);animation:rise .6s ease-out .1s both}
-nav::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(238,240,248,.78);backdrop-filter:blur(14px);opacity:0;transition:opacity .3s}
+nav::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(238,240,248,.95);backdrop-filter:blur(14px);opacity:0;transition:opacity .3s}
 html.below nav::before{opacity:1}
 nav .me{font:700 22px Gabarito,sans-serif;text-decoration:none}
 nav .pill{display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 30px rgba(42,43,51,.10),0 2px 6px rgba(42,43,51,.06);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
@@ -55,12 +56,13 @@ nav .pill{display:none}
 .menu-btn[aria-expanded=true] svg path{d:path("M3 1L17 13M17 1L3 13M10 7h0")}
 .menu-btn:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
 }
-.spmenu{position:fixed;inset:0;z-index:4;padding:96px 20px 40px;overflow-y:auto;background:rgba(238,240,248,.86);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);animation:open .25s ease-out}
+.spmenu{position:fixed;inset:0;z-index:4;padding:96px 20px 40px;overflow-y:auto;background:rgba(238,240,248,.95);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);animation:open .25s ease-out}
 .spmenu[hidden]{display:none}
 .spmenu ul{margin:0;padding:0;list-style:none;border-top:1px solid #d6d9e8}
-.spmenu li a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 4px;border-bottom:1px solid #d6d9e8;text-decoration:none;color:var(--ink)}
+.spmenu li a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 12px;border-radius:12px;transition:background .25s;border-bottom:1px solid #d6d9e8;text-decoration:none;color:var(--ink)}
 .spmenu li a span{font:700 34px/1 Gabarito,sans-serif}
 .spmenu li a small{font-size:13px;color:var(--sub)}
+.spmenu li a[aria-current=true]{background:rgba(95,207,227,.22)}
 .spmenu .lit{display:block;margin-top:36px;font-size:14px;color:var(--cobalt)}
 
 @media(min-width:761px){.spmenu{display:none!important}}
@@ -90,7 +92,7 @@ html.gl .sticky{background:var(--bg)}
 .motto{position:absolute;top:52vh;width:min(820px,62vw)}
 .motto svg{display:block;width:100%;height:auto;fill:var(--ink);margin-left:-1.5%}
 .motto svg>path{stroke:var(--ink);stroke-width:2.63;stroke-linejoin:round;stroke-linecap:round}   /* 1.3x the hand-drawn line */
-.motto .en{margin:10px 0 0;font:500 clamp(22px,2.3vw,32px)/1.2 Gabarito,sans-serif;letter-spacing:.01em;color:var(--ink);opacity:0;transition:opacity .8s ease 4.0s}
+.motto .en{margin:10px 0 0;font:500 clamp(22px,2.3vw,32px)/1.2 Gabarito,sans-serif;letter-spacing:.01em;color:var(--ink);text-shadow:0 0 8px rgba(238,240,248,.95),0 0 18px rgba(238,240,248,.85),0 0 32px rgba(238,240,248,.6);opacity:0;transition:opacity .8s ease 4.0s}
 .motto.on .en{opacity:1}
 /* the pen strokes wait until the reflected light reaches the words */
 .motto:not(.on) mask path,.motto:not(.on) mask rect{animation-play-state:paused!important}
@@ -102,6 +104,7 @@ html.below .timing{opacity:0;pointer-events:none}
 .timing button{font:inherit;color:var(--ink);border:0;background:none;border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
 .timing button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(52,80,126,.12)}
 .timing button:focus-visible{outline:2px solid var(--cobalt)}
+html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!important}html.seen .motto mask rect{opacity:1!important;animation:none!important}html.seen .motto .en{opacity:1;transition:none}
 @media (prefers-reduced-motion:reduce){.motto mask path{stroke-dashoffset:0!important}.motto mask rect{opacity:1!important}.motto .en{opacity:1}}
 @media(max-width:760px){.intro{top:26vh}.motto{width:88vw;top:40vh}.motto .en{font-size:19px}}
 </style>
@@ -750,7 +753,7 @@ html.below .timing{opacity:0;pointer-events:none}
 const btns=[...document.querySelectorAll('.menu h2 button')];
 function openSec(b,show){
   btns.forEach(x=>{const on=x===b&&show;x.setAttribute('aria-expanded',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
-  document.querySelectorAll('nav .pill a').forEach(a=>a.setAttribute('aria-current',show&&a.getAttribute('href')==='#'+b.getAttribute('aria-controls')?'true':'false'));
+  document.querySelectorAll('nav .pill a,.spmenu a[href^="#sec-"]').forEach(a=>a.setAttribute('aria-current',show&&a.getAttribute('href')==='#'+b.getAttribute('aria-controls')?'true':'false'));
   if(show)b.closest('section').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
 btns.forEach(b=>b.addEventListener('click',()=>openSec(b,b.getAttribute('aria-expanded')!=='true')));
@@ -787,7 +790,7 @@ function update(){
   else intro.style.transform=`translateY(${-sh*H.k}px)`;
   hint.style.opacity=H.p>.03?0:1;
   // drawing starts as the light begins to stretch toward the words
-  if(!H.lit&&(H.k>((HERO_MODE==='center'||HERO_MODE==='left')&&innerWidth>760?.7:.08)||reduce)){H.lit=true;motto.classList.add('on');}
+  if(!H.lit&&(H.k>((HERO_MODE==='center'||HERO_MODE==='left')&&innerWidth>760?.7:.08)||reduce||document.documentElement.classList.contains('seen'))){H.lit=true;motto.classList.add('on');}
   H.subs.forEach(f=>f());
 }
 // the words are drawn by themselves once the name is up, and the page scrolls on freely
@@ -798,8 +801,10 @@ function onScroll(){
   update();
   if(auto>=1)hint.style.opacity=scrollY<10?1:0;
 }
+const seen=document.documentElement.classList.contains('seen');
 function play(){
-  if(reduce){auto=1;onScroll();return;}
+  try{localStorage.setItem('ao-seen','1')}catch(e){}
+  if(reduce||seen){auto=1;onScroll();return;}
   const t0=performance.now()+500,dur=1400;   // wait for the name to rise, then turn toward the words
   (function step(now){auto=clamp((now-t0)/dur);onScroll();if(auto<1)requestAnimationFrame(step);})(performance.now());
 }
