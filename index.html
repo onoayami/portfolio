@@ -820,8 +820,10 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
 // one section open at a time; the nav links open their section too
 const btns=[...document.querySelectorAll('.menu h2 button')];
 function openSec(b,show){
-  btns.forEach(x=>{const on=x===b&&show;x.setAttribute('aria-expanded',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
-  document.querySelectorAll('nav .pill a,.spmenu a[href^="#sec-"]').forEach(a=>a.setAttribute('aria-current',show&&a.getAttribute('href')==='#'+b.getAttribute('aria-controls')?'true':'false'));
+  // each section opens and closes on its own: opening one leaves the others as they are
+  b.setAttribute('aria-expanded',show);document.getElementById(b.getAttribute('aria-controls')).hidden=!show;
+  const id='#'+b.getAttribute('aria-controls');
+  document.querySelectorAll('nav .pill a,.spmenu a[href^="#sec-"]').forEach(a=>{if(show)a.setAttribute('aria-current',a.getAttribute('href')===id?'true':'false');else if(a.getAttribute('href')===id)a.setAttribute('aria-current','false');});
   if(show)b.closest('section').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
 btns.forEach(b=>b.addEventListener('click',()=>openSec(b,b.getAttribute('aria-expanded')!=='true')));
