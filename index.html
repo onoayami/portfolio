@@ -208,7 +208,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
       </div>
       <div>
         <p class="about-lead">より多様な想像を創造する「ものづくり」</p>
-        <p class="about-desc">多様化する生活の中で、自らの経験と豊富な想像・創造力を活かし、身近なメディアを通じた体験、価値観の共有を実現することで、社会の人々の生活をより豊かにする「ものづくり」を実現します</p>
+        <p class="about-desc">多様化する生活の中で、自らの経験と豊富な想像・創造力を活かし、身近なメディアを通じた体験、価値観の共有を生み出すことで、社会の人々の生活をより豊かにする「ものづくり」を実現します</p>
       </div>
     </div>
 </div>
@@ -224,7 +224,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
     </div>
     </div>
     <p class="about-lead">より多様な想像を創造する「ものづくり」</p>
-    <p class="about-desc">多様化する生活の中で、自らの経験と豊富な想像・創造力を活かし、身近なメディアを通じた体験、価値観の共有を実現することで、社会の人々の生活をより豊かにする「ものづくり」を実現します</p>
+    <p class="about-desc">多様化する生活の中で、自らの経験と豊富な想像・創造力を活かし、身近なメディアを通じた体験、価値観の共有を生み出すことで、社会の人々の生活をより豊かにする「ものづくり」を実現します</p>
 </div>
   </section>
   <section id="projects" style="border-bottom: 1px solid #d6d9e8">
@@ -1008,6 +1008,7 @@ const LAYER_OP=+(QS.get('op')||.48);
 const THICK=+(QS.get('thick')??0.07);
 const TMIX=+(QS.get('tmix')||0.4);   // share of the printed rectangles that are slabs with a random thickness; the rest stay flat sheets
 const FADE=(QS.get('fade')||'0.08,0.24').split(',').map(Number);
+const SIDE_OP=+(QS.get('side')??1);   // how strongly a slab's thickness shows when the pillar is seen from the side
 const sheetMats=[];
 for(let i=0;i<NL;i++){
   const cv=rectCanvas(i*7+3);ag.drawImage(cv,i*TW,0);
@@ -1027,7 +1028,10 @@ for(let i=0;i<NL;i++){
       const mm=new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:LAYER_OP,depthWrite:false,side:THREE.DoubleSide});
       sheetMats.push(mm);
       const thick=rr()<TMIX,d=THICK*(.15+.85*rr());
-      const bx=new THREE.Mesh(thick?new THREE.BoxGeometry(r.w*sx,r.h*sy,d):new THREE.PlaneGeometry(r.w*sx,r.h*sy),mm);
+      // a slab's edges stay coloured from every angle; only its printed faces fade when seen from the side
+      let mat=mm;
+      if(thick){const sm=new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:LAYER_OP*SIDE_OP,depthWrite:false,side:THREE.DoubleSide});mat=[sm,sm,sm,sm,mm,mm];}
+      const bx=new THREE.Mesh(thick?new THREE.BoxGeometry(r.w*sx,r.h*sy,d):new THREE.PlaneGeometry(r.w*sx,r.h*sy),mat);
       bx.position.set(-W*.44+(r.x+r.w/2)*sx,H/2+H*.46-(r.y+r.h/2)*sy,zL);
       bx.renderOrder=2;block.add(bx);
     });
@@ -1103,7 +1107,7 @@ back.material=innerMat;
 // ---- matte metal floor: a blurred, fading reflection of the block ----
 const reflRT=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType});
 const reflBlock=block.clone(true);reflBlock.scale.y=-1;scene.add(reflBlock);reflBlock.visible=false;
-reflBlock.traverse(o=>{if(o.material&&o.material.side!==THREE.DoubleSide){o.material=o.material.clone();o.material.side=o.material.side===THREE.BackSide?THREE.FrontSide:THREE.BackSide;}});
+reflBlock.traverse(o=>{if(o.material&&!Array.isArray(o.material)&&o.material.side!==THREE.DoubleSide){o.material=o.material.clone();o.material.side=o.material.side===THREE.BackSide?THREE.FrontSide:THREE.BackSide;}});
 
 // floor: page colour + the light that has passed through the acrylic.
 // Each floor point traces back toward the light, through the block and each printed sheet,
