@@ -48,12 +48,12 @@ a{color:inherit}
 /* Contact panel */
 .contact{margin:48px 0 0;border:0}
 .contact-in{position:relative;overflow:hidden;padding:40px 24px 32px;border-radius:28px;background:linear-gradient(120deg,rgba(95,207,227,.28),rgba(255,227,106,.30) 55%,rgba(255,176,58,.26));color:#2a2b33}
-.contact-h{margin:0}.contact-h .t{font-size:40px}.contact-h .s{margin-top:8px}
+.contact-h{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}.contact-h .t{font-size:40px}.contact-h .s{margin-top:0}
 .contact-p{margin:24px 0 0;font-size:15px;line-height:2}
 .contact-btn{margin-top:20px;display:flex;justify-content:center;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:linear-gradient(#fbfbfe,#fbfbfe) padding-box,linear-gradient(90deg,#34507e,#5fcfe3 42%,#ffe36a 68%,#ffb03a) border-box;border:1.5px solid transparent;color:#2a2b33;text-decoration:none;font-weight:700;font-size:15px}
 .menu a.contact-btn{color:#2a2b33}
 .contact-btn:focus-visible,.to-top:focus-visible{outline:2px solid #5fcfe3;outline-offset:3px}
-@media(min-width:761px){.contact{margin-top:72px}.contact-in{padding:56px 56px 52px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;align-items:end}.contact-h .t{font-size:64px}.contact-btn{margin-top:0;min-width:280px}}
+@media(min-width:761px){.contact{margin-top:72px}.contact-in{padding:56px 56px 52px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;align-items:end}.contact-h{column-gap:28px}.contact-h .t{font-size:64px}.contact-btn{margin-top:0;min-width:280px}}
 /* Footer */
 html .menu .wrap{padding-bottom:0}
 .site-foot{margin-top:56px;padding:24px 0 32px;border-top:1px solid #d6d9e8;display:flex;justify-content:space-between;align-items:center;gap:16px;color:#4a4c58}
@@ -839,7 +839,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
     <div id="sec-contact" class="contact-in">
       <div>
         <h2 id="contact-h" class="contact-h"><span class="t">Contact</span><span class="s">お問い合わせ</span></h2>
-        <p class="contact-p">マネジメント業務や、各種制作業務、‰名義にての制作についてのご相談はこちらから。</p>
+        <p class="contact-p">マネジメント業務や、各種制作業務、‰名義にてのコラボレーションについてのご相談はこちらから。</p>
       </div>
       <a href="https://forms.gle/aGdxUKNR387J5sqY8" target="_blank" rel="noopener" class="contact-btn">依頼、相談をおくる</a>
     </div>
