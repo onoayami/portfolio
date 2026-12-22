@@ -40,6 +40,13 @@ a{color:inherit}
 .menu #profile{border-bottom:0!important}
 /* Products: same space under the lit.link row as above it. Profile: line-to-heading equals title-to-line */
 .menu #sec-products{padding-bottom:12px!important}
+/* PC exhibition list: one shared grid, so date-to-title and title-to-role are the same gap (--g) in every row */
+@supports(grid-template-columns:subgrid){
+.ex-list{--g:clamp(16px,calc(17vw - 120px),71px);display:grid;grid-template-columns:max-content minmax(0,max-content) minmax(190px,1fr) 144px max(0px,100% - 1062px)}
+.ex-list>li{grid-column:1/-1;grid-template-columns:subgrid!important;column-gap:0!important;row-gap:24px}
+.ex-list>li>div:nth-child(-n+2){padding-right:var(--g)}
+.ex-list .proj-note{max-width:300px}
+}
 /* the coloured line to the first words: as far as the title is from the line, in every section */
 .menu #projects{--gap:17px;padding-top:16px}.menu #arts{--gap:19.5px}.menu #products{--gap:21px}.menu #profile{--gap:21.5px}
 .menu section h2:has(button[aria-expanded=true])::after{margin-bottom:var(--gap)}
@@ -317,7 +324,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
     </article>
   </div>
   <p style="margin: 48px 0 8px; font-weight: 700; font-size: 15px">そのほかの展示</p>
-  <ol style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #d6d9e8">
+  <ol class="ex-list" style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #d6d9e8">
     <li style="position: relative; display: grid; grid-template-columns: minmax(110px, 170px) minmax(0, 400px) minmax(0, 300px) 120px; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid #d6d9e8; overflow: hidden">
       <div><p style="margin: 0; font-size: 14px; font-weight: 700">アブダビ（UAE）</p><p style="margin: 4px 0 0; font-size: 13px; color: #4a4c58">2025年4月 開館</p></div>
       <div><h3 style="margin: 0; font-family: 'Gabarito', sans-serif; font-weight: 700; font-size: 22px">teamLab Phenomena Abu Dhabi</h3><p style="margin: 4px 0 0; font-size: 14px; color: #4a4c58">サーディヤット文化地区の常設ミュージアム</p></div>
