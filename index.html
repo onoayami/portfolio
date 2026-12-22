@@ -152,12 +152,6 @@ html.gl .sticky{background:var(--bg)}
 .motto:not(.on) mask path,.motto:not(.on) mask rect{animation-play-state:paused!important}
 .hint{position:absolute;left:clamp(16px,5vw,72px);bottom:28px;z-index:2;margin:0;font-size:13px;color:var(--sub);transition:opacity .4s}
 .hint span{display:block;animation:rise .6s ease-out .9s both}
-.timing{position:absolute;right:16px;bottom:16px;z-index:3;transition:opacity .3s;display:flex;align-items:center;gap:2px;padding:5px 5px 5px 14px;border-radius:999px;background:rgba(255,255,255,.65);border:1px solid #fff;font-size:13px;color:var(--sub);backdrop-filter:blur(10px)}
-html.below .timing{opacity:0;pointer-events:none}
-@media(max-width:760px){.timing{top:84px;bottom:auto;font-size:12px}}
-.timing button{font:inherit;color:var(--ink);border:0;background:none;border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
-.timing button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(52,80,126,.12)}
-.timing button:focus-visible{outline:2px solid var(--cobalt)}
 html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!important}html.seen .motto mask rect{opacity:1!important;animation:none!important}html.seen .motto .en{opacity:1;transition:none}
 @media (prefers-reduced-motion:reduce){.motto mask path{stroke-dashoffset:0!important}.motto mask rect{opacity:1!important}.motto .en{opacity:1}}
 @media(max-width:760px){.intro{top:26vh}.motto{width:88vw;top:40vh}.motto .en{font-size:19px}}
@@ -329,7 +323,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
     </li>
   </ol>
   <p style="margin: 56px 0 8px; font-weight: 700; font-size: 15px">社内インフラの構築<span style="margin-left: 16px; font-weight: 400; font-size: 13px; color: #4a4c58">AI を使った業務効率化・社内システムの整備</span></p>
-  <div style="border-top: 1px solid #d6d9e8; border-bottom: 1px solid #d6d9e8; padding: 16px 0"><ul style="margin: 0; padding: 0; list-style: none"><li style="position: relative; padding: 6px 0 6px 18px; font-size: 14px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: #34507e"></span>コミュニケーションツールから会話内容を取得するデータベースと、そこからナレッジを抽出するツールの作成</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 14px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: #34507e"></span>GASを使用した社内情報のデータベースの作成、その他社内ツールの開発</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 14px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: #34507e"></span>ネットワーク接続状況を確認できる社内ツールの開発</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 14px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: #34507e"></span>エンジニアの作成した仕様書をそのまま資料化し書き出せるマークダウン変換HTMLの作成</li></ul></div>
+  <div style="border-top: 1px solid #d6d9e8; border-bottom: 1px solid #d6d9e8; padding: 16px 0"><ul style="margin: 0; padding: 0; list-style: none"><li style="position: relative; padding: 6px 0 6px 18px; font-size: 14px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; color: #4a4c58">-</span>コミュニケーションツールから会話内容を取得するデータベースと、そこからナレッジを抽出するツールの作成</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 14px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; color: #4a4c58">-</span>GASを使用した社内情報のデータベースの作成、その他社内ツールの開発</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 14px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; color: #4a4c58">-</span>ネットワーク接続状況を確認できる社内ツールの開発</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 14px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; color: #4a4c58">-</span>エンジニアの作成した仕様書をそのまま資料化し書き出せるマークダウン変換HTMLの作成</li></ul></div>
 </div>
 <div class="sp">
     <p style="margin: 24px 0 0; font-weight: 700; font-size: 22px">つなげる、ものづくり</p>
@@ -403,7 +397,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
     </li>
     </ol>
     <p style="margin: 40px 0 8px; font-weight: 700; font-size: 14px">社内インフラの構築<span style="display: block; margin-top: 4px; font-weight: 400; font-size: 12px; color: #4a4c58">AI を使った業務効率化・社内システムの整備</span></p>
-    <div style="border-top: 1px solid #d6d9e8; border-bottom: 1px solid #d6d9e8; padding: 14px 0"><ul style="margin: 0; padding: 0; list-style: none"><li style="position: relative; padding: 6px 0 6px 18px; font-size: 13px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: #34507e"></span>コミュニケーションツールから会話内容を取得するデータベースと、そこからナレッジを抽出するツールの作成</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 13px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: #34507e"></span>GASを使用した社内情報のデータベースの作成、その他社内ツールの開発</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 13px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: #34507e"></span>ネットワーク接続状況を確認できる社内ツールの開発</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 13px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: #34507e"></span>エンジニアの作成した仕様書をそのまま資料化し書き出せるマークダウン変換HTMLの作成</li></ul></div>
+    <div style="border-top: 1px solid #d6d9e8; border-bottom: 1px solid #d6d9e8; padding: 14px 0"><ul style="margin: 0; padding: 0; list-style: none"><li style="position: relative; padding: 6px 0 6px 18px; font-size: 13px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; color: #4a4c58">-</span>コミュニケーションツールから会話内容を取得するデータベースと、そこからナレッジを抽出するツールの作成</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 13px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; color: #4a4c58">-</span>GASを使用した社内情報のデータベースの作成、その他社内ツールの開発</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 13px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; color: #4a4c58">-</span>ネットワーク接続状況を確認できる社内ツールの開発</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 13px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; color: #4a4c58">-</span>エンジニアの作成した仕様書をそのまま資料化し書き出せるマークダウン変換HTMLの作成</li></ul></div>
 </div>
     </div>
   </section>
@@ -919,14 +913,6 @@ function play(){
     }));
   });
 }
-document.querySelectorAll('.timing button').forEach(b=>b.addEventListener('click',()=>{
-  H.HIT=+b.dataset.h;
-  document.querySelectorAll('.timing button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  H.lit=false;motto.classList.remove('on');
-  // a fresh copy of the words restarts the pen strokes
-  const sv=motto.querySelector('svg');sv.replaceWith(sv.cloneNode(true));
-  scrollTo({top:0,behavior:'instant'});onScroll();
-}));
 addEventListener('scroll',()=>document.documentElement.classList.toggle('below',scrollY>stage.offsetHeight-innerHeight+40),{passive:true});
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',onScroll);
