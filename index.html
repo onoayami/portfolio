@@ -38,6 +38,11 @@ a{color:inherit}
 /* the works group (Projects, Arts, Products) is closed off by a slightly heavier line */
 .menu #products{border-bottom-width:2px!important;border-bottom-color:#bcc1d6!important}
 .menu #profile{border-bottom:0!important}
+/* Products: same space under the lit.link row as above it. Profile: line-to-heading equals title-to-line */
+.menu #sec-products{padding-bottom:12px!important}
+.menu #profile h2:has(button[aria-expanded=true])::after{margin-bottom:42.5px}
+@media(min-width:761px){.menu #sec-products{padding-bottom:20px!important}
+.menu #profile h2:has(button[aria-expanded=true])::after{margin-bottom:26.5px}}
 .about-h{margin:0;display:block}.about-h .t,.contact-h .t{display:block;font-family:'Gabarito',sans-serif;font-weight:700;font-size:32px;line-height:1;color:#2a2b33}
 .about-h .s,.contact-h .s{display:block;margin-top:6px;font-weight:400;font-size:13px;color:#4a4c58}
 .about-lead{margin:32px 0 0;font-weight:700;font-size:17px;line-height:1.5;color:#34507e}
@@ -698,7 +703,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
     <div id="sec-profile" role="region" hidden aria-label="Profile" style="padding: 0 0 28px">
 <div class="pc">
 
-  <div style="position: relative; margin-top: 64px; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 72px">
+  <div style="position: relative; margin-top: 0; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 72px">
 
     <div>
       <p style="margin: 0 0 8px; font-weight: 700; font-size: 15px">経歴</p>
@@ -770,7 +775,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
   </div>
 </div>
 <div class="sp">
-    <p style="margin: 40px 0 0; font-weight: 700; font-size: 15px">経歴</p>
+    <p style="margin: 0; font-weight: 700; font-size: 15px">経歴</p>
     <ol style="margin: 4px 0 0; padding: 0; list-style: none">
       <li style="padding: 24px 0; border-bottom: 1px solid #d6d9e8">
         <p style="margin: 0; font-family: 'Gabarito', sans-serif; font-weight: 600; font-size: 17px">2023.04 –</p>
