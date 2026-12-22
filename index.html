@@ -82,6 +82,29 @@ html .menu .wrap{padding-bottom:0}
 .plans-more summary::before{content:'＋'}
 .plans-more[open] summary::before{content:'－'}
 .plans-more summary:focus-visible{outline:2px solid #5fcfe3;outline-offset:3px}
+
+/* Products: apps in a sideways track */
+.apps{margin-top:-7px}
+.apps-head{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}
+.apps-head p{margin:0;font-weight:700;font-size:15px}
+.apps-nav{display:none;gap:8px}
+.apps-arrow{width:40px;height:40px;border-radius:50%;border:1px solid transparent;background:#cfe9f3;color:#2a2b33;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .2s}
+.apps-arrow:disabled{opacity:.35;cursor:default}
+.apps-more{display:inline-flex;align-items:center;gap:5px;line-height:1;border:0;background:none;padding:10px 0 10px 12px;font:500 15px Gabarito,sans-serif;color:#34507e;cursor:pointer;transition:opacity .2s}
+.apps-more svg{flex:none;position:relative;top:1px}
+.apps-more:disabled{opacity:0}
+.apps-track{list-style:none;margin:8px -20px 0;padding:2px 20px 8px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
+.apps-track::-webkit-scrollbar{display:none}
+.app{flex:0 0 68%;box-sizing:border-box;scroll-snap-align:start;display:flex;flex-direction:column;padding:12px 12px 16px;border-radius:20px;background:rgba(255,255,255,.55);border:1px solid #fff}
+.app-pic{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:14px;overflow:hidden}
+.app-pic img{display:block;height:66%;width:auto}
+.app h3{margin:16px 6px 0;font-weight:700;font-size:17px;line-height:1.4}
+.app p{margin:6px 6px 16px;font-size:13px;line-height:1.7;color:#4a4c58}
+.menu .app a{margin-top:auto;align-self:center;padding:8px 16px;border-radius:999px;background:#cfe9f3;color:#2a2b33;font-weight:700;font-size:13px;text-decoration:none}
+.apps-arrow:focus-visible,.apps-more:focus-visible,.apps-track:focus-visible,.app a:focus-visible{outline:2px solid #34507e;outline-offset:2px}
+@media(min-width:761px){.apps{margin-top:-7px}.apps-nav{display:flex}.apps-more{display:none}
+.apps-track{margin:12px 0 0;padding:2px 0 8px;gap:16px;scroll-padding:0}.app{flex-basis:30%}
+}
 </style>
 </head>
 <body>
@@ -138,7 +161,7 @@ nav .pill{display:none}
   <ul>
     <li><a href="#sec-projects"><span>Projects</span><small>PMとしての活動</small></a></li>
     <li><a href="#sec-arts"><span>Arts</span><small>舞台照明、映像、イラスト作品</small></a></li>
-    <li><a href="#sec-products"><span>Products</span><small>‰名義での創作活動</small></a></li>
+    <li><a href="#sec-products"><span>Products</span><small>個人開発・創作活動</small></a></li>
     <li><a href="#sec-profile"><span>Profile</span><small>プロフィール</small></a></li>
     <li><a href="#sec-contact"><span>Contact</span><small>お問い合わせ</small></a></li>
   </ul>
@@ -627,10 +650,19 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
   </section>
   <section id="products" style="border-bottom: 1px solid #d6d9e8">
     <h2 style="margin: 0"><button type="button" aria-expanded="false" aria-controls="sec-products" style="width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 4px; border: 0; background: none; color: #2a2b33; font: inherit; text-align: left; cursor: pointer">
-      <span style="flex: 1; min-width: 0"><span style="display: block; font-family: 'Gabarito', sans-serif; font-weight: 700; font-size: 32px; line-height: 1">Products</span><span style="display: block; margin-top: 6px; font-weight: 400; font-size: 13px; color: #4a4c58">‰名義での創作活動</span></span>
+      <span style="flex: 1; min-width: 0"><span style="display: block; font-family: 'Gabarito', sans-serif; font-weight: 700; font-size: 32px; line-height: 1">Products</span><span style="display: block; margin-top: 6px; font-weight: 400; font-size: 13px; color: #4a4c58">個人開発・創作活動</span></span>
       <span style="width: 40px; height: 40px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; color: #2a2b33; background: #cfe9f3; border: 1px solid transparent"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></button></h2>
     <div id="sec-products" role="region" hidden aria-label="Products" style="padding: 0 0 28px">
-<div class="apps-sub first"><p class="apps-subh">創作活動</p><p class="apps-note">‰という名前で活動しています</p></div>
+<div class="apps">
+    <div class="apps-head"><p>個人開発アプリ・ツール</p><div class="apps-nav"><button type="button" class="apps-arrow" data-dir="-1" aria-label="前のアプリを見る"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M15 9H3m5-5L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button type="button" class="apps-arrow" data-dir="1" aria-label="次のアプリを見る"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><button type="button" class="apps-more" data-dir="1">show more<svg aria-hidden="true" width="12" height="12" viewBox="0 0 18 18"><path d="M3 9h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
+    <ul class="apps-track" tabindex="0" aria-label="個人開発アプリ・ツールの一覧">
+      <li class="app"><div class="app-pic" style="background: #e3f5ee"><img src="media/apps/ping.webp" alt="かたつむりの殻がWi-Fiマークになった、Ping Monitorのアイコン" loading="lazy"></div><h3>Ping Monitor</h3><p>回線の応答速度を、Macのメニューバーに絵文字で表示する常駐アプリ。</p><a href="https://github.com/onoayami/Ping-Monitor/releases" target="_blank" rel="noopener" aria-label="Ping Monitorのリリースを見る">リリースを見る</a></li>
+      <li class="app"><div class="app-pic" style="background: #e3eaf6"><svg role="img" aria-label="長い行が短くまとまる様子を描いた、Copilot Context Compression Kitのアイコン" viewBox="0 0 120 120" style="display: block; height: 66%; width: auto"><rect width="120" height="120" rx="28" fill="#34507e"></rect><rect x="26" y="20" width="68" height="8" rx="4.0" fill="#8fa6cf"></rect><rect x="34" y="34" width="52" height="8" rx="4.0" fill="#8fa6cf"></rect><path d="M50 48l10 8 10-8M50 74l10-8 10 8" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><rect x="38" y="82" width="44" height="10" rx="5.0" fill="#5fcfe3"></rect><rect x="44" y="96" width="32" height="8" rx="4.0" fill="#ffd462"></rect></svg></div><h3>Copilot Context Compression Kit</h3><p>GitHub Copilotに渡す会話や資料を整理・圧縮するVS Code拡張。</p><a href="https://github.com/onoayami/token_compression/releases" target="_blank" rel="noopener" aria-label="Copilot Context Compression Kitのリリースを見る">リリースを見る</a></li>
+      <li class="app"><div class="app-pic" style="background: #ebe6f7"><svg role="img" aria-label="3本の音量フェーダーを描いた、Session Sound Operatorのアイコン" viewBox="0 0 120 120" style="display: block; height: 66%; width: auto"><rect width="120" height="120" rx="28" fill="#3b2f63"></rect><rect x="27" y="24" width="6" height="72" rx="3" fill="#6a5a9e"></rect><rect x="27" y="66" width="6" height="30" rx="3" fill="#5fcfe3"></rect><rect x="18" y="59" width="24" height="14" rx="5" fill="#ffffff"></rect><rect x="57" y="24" width="6" height="72" rx="3" fill="#6a5a9e"></rect><rect x="57" y="40" width="6" height="56" rx="3" fill="#ffd462"></rect><rect x="48" y="33" width="24" height="14" rx="5" fill="#ffffff"></rect><rect x="87" y="24" width="6" height="72" rx="3" fill="#6a5a9e"></rect><rect x="87" y="56" width="6" height="40" rx="3" fill="#ff8f6b"></rect><rect x="78" y="49" width="24" height="14" rx="5" fill="#ffffff"></rect></svg></div><h3>Session Sound Operator</h3><p>TRPGセッション用のBGM・効果音ボード。ブラウザだけで動作。</p><a href="https://onoayami.github.io/session_sound_operator/" target="_blank" rel="noopener" aria-label="Session Sound Operatorを開く">アプリを開く</a></li>
+      <li class="app"><div class="app-pic" style="background: #e4e9fb"><img src="media/apps/mascot.webp" alt="ドット絵のくらげが描かれた、Desktop Mascotのアイコン" loading="lazy"></div><h3>Desktop Mascot</h3><p>好きな画像と動きを設定して、Macの画面上でマスコットを動かせるアプリ。</p><a href="https://github.com/onoayami/screeen_mascot/releases" target="_blank" rel="noopener" aria-label="Desktop Mascotのリリースを見る">リリースを見る</a></li>
+    </ul>
+    <div class="apps-sub"><p class="apps-subh">創作活動</p><p class="apps-note">‰という名前で活動しています</p></div>
+  </div>
 <div class="pc">
 
   <div style="position: relative; margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 20px">
@@ -1369,6 +1401,14 @@ document.querySelectorAll('a.yt').forEach(a=>a.addEventListener('click',e=>{
 vb.addEventListener('click',e=>{if(e.target===vb||e.target.classList.contains('vb-close'))vb.close();});
 vb.addEventListener('close',()=>{fr.innerHTML='';});   // stop the sound when it closes
 })();
+</script>
+<script>
+document.querySelectorAll('.apps').forEach(box=>{
+  const tr=box.querySelector('.apps-track'),bs=box.querySelectorAll('[data-dir]');
+  const sync=()=>{const max=tr.scrollWidth-tr.clientWidth;bs.forEach(b=>b.disabled=b.dataset.dir>0?tr.scrollLeft>=max-4:tr.scrollLeft<=4)};
+  bs.forEach(b=>b.addEventListener('click',()=>{const c=tr.querySelectorAll('.app');tr.scrollBy({left:b.dataset.dir*(c[1].offsetLeft-c[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
+  tr.addEventListener('scroll',sync,{passive:true});new ResizeObserver(sync).observe(tr);sync();
+});
 </script>
 </body>
 </html>
