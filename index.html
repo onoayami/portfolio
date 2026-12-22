@@ -40,9 +40,16 @@ a{color:inherit}
 .menu #profile{border-bottom:0!important}
 /* Products: same space under the lit.link row as above it. Profile: line-to-heading equals title-to-line */
 .menu #sec-products{padding-bottom:12px!important}
-.menu #profile h2:has(button[aria-expanded=true])::after{margin-bottom:42.5px}
+/* the coloured line to the first words: as far as the title is from the line, in every section */
+.menu #projects{--gap:38px}.menu #arts{--gap:40.5px}.menu #products{--gap:42.5px}.menu #profile{--gap:42.5px}
+.menu section h2:has(button[aria-expanded=true])::after{margin-bottom:var(--gap)}
+.apps-sub{margin-top:20px;padding-top:28px;border-top:1px solid #d6d9e8}
+.apps-subh{margin:0;font-weight:700;font-size:15px}
+.apps-note{margin:6px 0 0;font-size:13px;color:#4a4c58}
 @media(min-width:761px){.menu #sec-products{padding-bottom:20px!important}
-.menu #profile h2:has(button[aria-expanded=true])::after{margin-bottom:26.5px}}
+.menu #projects{--gap:22px}.menu #arts{--gap:23px}.menu #products{--gap:26.5px}.menu #profile{--gap:26.5px}
+.apps-sub{margin-top:32px;padding-top:40px}}
+.apps-sub.first{margin-top:0;padding-top:0;border-top:0}
 .about-h{margin:0;display:block}.about-h .t,.contact-h .t{display:block;font-family:'Gabarito',sans-serif;font-weight:700;font-size:32px;line-height:1;color:#2a2b33}
 .about-h .s,.contact-h .s{display:block;margin-top:6px;font-weight:400;font-size:13px;color:#4a4c58}
 .about-lead{margin:32px 0 0;font-weight:700;font-size:17px;line-height:1.5;color:#34507e}
@@ -259,7 +266,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
       <span style="width: 40px; height: 40px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; color: #2a2b33; background: #cfe9f3; border: 1px solid transparent"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></button></h2>
     <div id="sec-projects" role="region" aria-label="Projects" style="padding: 0 0 28px">
 <div class="pc">
-  <div style="margin-top: 64px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 56px; align-items: start">
+  <div style="margin-top: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 56px; align-items: start">
     <p style="margin: 0; font-weight: 700; font-size: 26px; line-height: 1.6">つなげる、ものづくり</p>
     <p style="margin: 0; font-size: 15px; line-height: 2">プロジェクトマネージャーとして、契約、企画立案、設計から、作品の制作・設営といったものづくりの核心、展示全体の進行管理までを一貫して担当しました。どんな時でも、作品を司るアートディレクターや、作品を内部から支えるエンジニアの声に耳を傾け、言語の垣根を越え、社内とクライアント・現地パートナーとの間に立ち、双方が納得する進行管理を実現してきました。</p>
   </div>
@@ -331,7 +338,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
   <div><ul style="margin: 0; padding: 0; list-style: none"><li style="position: relative; padding: 6px 0 6px 18px; font-size: 14px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; color: #4a4c58">-</span>コミュニケーションツールから会話内容を取得するデータベースと、そこからナレッジを抽出するツールの作成</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 14px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; color: #4a4c58">-</span>GASを使用した社内情報のデータベースの作成、その他社内ツールの開発</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 14px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; color: #4a4c58">-</span>ネットワーク接続状況を確認できる社内ツールの開発</li><li style="position: relative; padding: 6px 0 6px 18px; font-size: 14px; line-height: 1.7"><span aria-hidden="true" style="position: absolute; left: 2px; color: #4a4c58">-</span>エンジニアの作成した仕様書をそのまま資料化し書き出せるマークダウン変換HTMLの作成</li></ul></div>
 </div>
 <div class="sp">
-    <p style="margin: 24px 0 0; font-weight: 700; font-size: 22px">つなげる、ものづくり</p>
+    <p style="margin: 0; font-weight: 700; font-size: 22px">つなげる、ものづくり</p>
     <p style="margin: 12px 0 0; font-size: 14px; line-height: 1.9">プロジェクトマネージャーとして、契約、企画立案、設計から、作品の制作・設営といったものづくりの核心、展示全体の進行管理までを一貫して担当しました。どんな時でも、作品を司るアートディレクターや、作品を内部から支えるエンジニアの声に耳を傾け、言語の垣根を越え、社内とクライアント・現地パートナーとの間に立ち、双方が納得する進行管理を実現してきました。</p>
     <article style="position: relative; margin-top: 40px">
       <video src="media/fw.mp4" poster="media/fw_poster.webp" autoplay muted loop playsinline aria-label="Light Sculpture with Paper Airplane の光の動き" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: #e7d9ee"></video>
@@ -413,7 +420,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
     <div id="sec-arts" role="region" hidden aria-label="Arts" style="padding: 0 0 28px">
 <div class="pc">
 
-  <div style="position: relative; margin-top: 64px; display: flex; align-items: baseline; justify-content: space-between">
+  <div style="position: relative; margin-top: 0; display: flex; align-items: baseline; justify-content: space-between">
     <h3 style="margin: 0; font-weight: 700; font-size: 22px">舞台照明</h3>
     <p style="margin: 0; font-size: 14px; color: #5d6070">クリックで拡大表示</p>
   </div>
@@ -520,7 +527,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
 
 </div>
 <div class="sp">
-    <div style="margin-top: 24px; display: flex; align-items: baseline; justify-content: space-between">
+    <div style="margin-top: 0; display: flex; align-items: baseline; justify-content: space-between">
       <h3 style="margin: 0; font-weight: 700; font-size: 18px">舞台照明</h3>
       <p style="margin: 0; font-size: 12px; color: #5d6070">タップで拡大表示</p>
     </div>
@@ -623,9 +630,10 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
       <span style="flex: 1; min-width: 0"><span style="display: block; font-family: 'Gabarito', sans-serif; font-weight: 700; font-size: 32px; line-height: 1">Products</span><span style="display: block; margin-top: 6px; font-weight: 400; font-size: 13px; color: #4a4c58">‰名義での創作活動</span></span>
       <span style="width: 40px; height: 40px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; color: #2a2b33; background: #cfe9f3; border: 1px solid transparent"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></button></h2>
     <div id="sec-products" role="region" hidden aria-label="Products" style="padding: 0 0 28px">
+<div class="apps-sub first"><p class="apps-subh">創作活動</p><p class="apps-note">‰という名前で活動しています</p></div>
 <div class="pc">
 
-  <div style="position: relative; margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 20px">
+  <div style="position: relative; margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 20px">
 
     <article style="grid-column: 1 / span 2; grid-row: 1 / span 2; display: flex; flex-direction: column; padding: 16px; border-radius: 24px; background: rgba(255, 255, 255, 0.55); border: 1px solid #ffffff">
       <img src="media/stamp.webp" alt="LINEスタンプ「Chaosの深淵スタンプ」より。コーヒーカップからタコさんウインナーがのぞく「たこさんういんなーこーひー」" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: #ffffff">
@@ -665,7 +673,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
 
 </div>
 <div class="sp">
-    <article style="margin-top: 24px; padding: 16px; border-radius: 20px; background: rgba(255, 255, 255, 0.55); border: 1px solid #ffffff">
+    <article style="margin-top: 12px; padding: 16px; border-radius: 20px; background: rgba(255, 255, 255, 0.55); border: 1px solid #ffffff">
       <img src="media/stamp.webp" alt="LINEスタンプ「Chaosの深淵スタンプ」より。コーヒーカップからタコさんウインナーがのぞく「たこさんういんなーこーひー」" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: #ffffff">
       <div style="padding: 16px 8px 8px">
         <h3 style="margin: 8px 0 0; font-weight: 700; font-size: 22px">Chaosの深淵スタンプ</h3>
