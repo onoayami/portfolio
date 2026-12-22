@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>try{if(sessionStorage.getItem('ao-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('ao-seen')&&(performance.getEntriesByType('navigation')[0]||{}).type!=='reload')document.documentElement.classList.add('seen')}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio | 小野 彩水</title>
@@ -41,14 +41,14 @@ a{color:inherit}
 /* Products: same space under the lit.link row as above it. Profile: line-to-heading equals title-to-line */
 .menu #sec-products{padding-bottom:12px!important}
 /* the coloured line to the first words: as far as the title is from the line, in every section */
-.menu #projects{--gap:17px;padding-top:16px}.menu #arts{--gap:19.5px}.menu #products{--gap:21.5px}.menu #profile{--gap:21.5px}
+.menu #projects{--gap:17px;padding-top:16px}.menu #arts{--gap:19.5px}.menu #products{--gap:21px}.menu #profile{--gap:21.5px}
 .menu section h2:has(button[aria-expanded=true])::after{margin-bottom:var(--gap)}
 .apps-sub{margin-top:20px;padding-top:28px;border-top:1px solid #d6d9e8}
-.apps-subh{margin:0;font-weight:700;font-size:15px}
+.apps-subh{margin:0;font-weight:700;font-size:18px}
 .apps-note{margin:6px 0 0;font-size:13px;color:#4a4c58}
 @media(min-width:761px){.menu #sec-products{padding-bottom:20px!important}
-.menu #projects{--gap:22px;padding-top:12px}.menu #arts{--gap:23px}.menu #products{--gap:26.5px}.menu #profile{--gap:26.5px}
-.apps-sub{margin-top:32px;padding-top:40px}}
+.menu #projects{--gap:22px;padding-top:12px}.menu #arts{--gap:23px}.menu #products{--gap:29.5px}.menu #profile{--gap:26.5px}
+.apps-sub{margin-top:32px;padding-top:40px}.apps-subh{font-size:22px}}
 .apps-sub.first{margin-top:0;padding-top:0;border-top:0}
 .about-h{margin:0;display:block}.about-h .t,.contact-h .t{display:block;font-family:'Gabarito',sans-serif;font-weight:700;font-size:32px;line-height:1;color:#2a2b33}
 .about-h .s,.contact-h .s{display:block;margin-top:6px;font-weight:400;font-size:13px;color:#4a4c58}
@@ -86,7 +86,9 @@ html .menu .wrap{padding-bottom:0}
 /* Products: apps in a sideways track */
 .apps{margin-top:-7px}
 .apps-head{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}
-.apps-head p{margin:0;font-weight:700;font-size:15px}
+.apps-head p{margin:0;font-weight:700;font-size:18px}
+@media(min-width:761px){.apps-head p{font-size:22px}}
+@media(max-width:359px){.apps-head p{font-size:16px}.apps-head{gap:8px}}
 .apps-nav{display:none;gap:8px}
 .apps-arrow{width:40px;height:40px;border-radius:50%;border:1px solid transparent;background:#cfe9f3;color:#2a2b33;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .2s}
 .apps-arrow:disabled{opacity:.35;cursor:default}
@@ -186,6 +188,7 @@ html.gl .sticky{background:var(--bg)}
 /* the pen strokes wait until the reflected light reaches the words */
 .motto:not(.on) mask path,.motto:not(.on) mask rect{animation-play-state:paused!important}
 .hint{position:absolute;left:clamp(16px,5vw,72px);bottom:28px;z-index:2;margin:0;font-size:13px;color:var(--sub);transition:opacity .4s}
+@media(max-width:760px){.hint{bottom:max(28px,14vh)}}
 .hint span{display:block;animation:rise .6s ease-out .9s both}
 html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!important}html.seen .motto mask rect{opacity:1!important;animation:none!important}html.seen .motto .en{opacity:1;transition:none}
 @media (prefers-reduced-motion:reduce){.motto mask path{stroke-dashoffset:0!important}.motto mask rect{opacity:1!important}.motto .en{opacity:1}}
@@ -501,7 +504,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
     </div>
   </article>
 
-  <div style="position: relative; margin-top: 56px; padding-top: 40px; border-top: 1px solid #d6d9e8; display: flex; align-items: baseline; justify-content: space-between">
+  <div style="position: relative; margin-top: 56px; padding-top: 23px; border-top: 1px solid #d6d9e8; display: flex; align-items: baseline; justify-content: space-between">
     <h3 style="margin: 0; font-weight: 700; font-size: 22px">映像</h3>
   </div>
   <article style="position: relative; margin-top: 24px; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 40px; align-items: end">
@@ -529,7 +532,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
     </div>
   </article>
 
-  <div style="position: relative; margin-top: 56px; padding-top: 40px; border-top: 1px solid #d6d9e8; display: flex; align-items: baseline; justify-content: space-between">
+  <div style="position: relative; margin-top: 56px; padding-top: 23px; border-top: 1px solid #d6d9e8; display: flex; align-items: baseline; justify-content: space-between">
     <h3 style="margin: 0; font-weight: 700; font-size: 22px">イラスト</h3>
     <p style="margin: 0; font-size: 14px; color: #5d6070">クリックで拡大表示</p>
   </div>
@@ -600,7 +603,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
         <button type="button" class="ill" data-full="media/stage/st16.webp" aria-label="拡大して見る：天井いっぱいに吊られたカラフルな舞台照明の灯体" style="display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; overflow: hidden"><img src="media/stage/st16_t.webp" alt="天井いっぱいに吊られたカラフルな舞台照明の灯体" loading="lazy" style="display: block; width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px"></button>
       </div>
     </article>
-    <div style="margin-top: 32px; padding-top: 28px; border-top: 1px solid #d6d9e8; display: flex; align-items: baseline; justify-content: space-between">
+    <div style="margin-top: 32px; padding-top: 19.5px; border-top: 1px solid #d6d9e8; display: flex; align-items: baseline; justify-content: space-between">
       <h3 style="margin: 0; font-weight: 700; font-size: 18px">映像</h3>
     </div>
     <article style="margin-top: 16px">
@@ -627,7 +630,7 @@ html.seen .motto mask path{stroke-dashoffset:0!important;animation:none!importan
         <p style="margin: 16px 0 0; font-size: 15px; line-height: 1.95">留学中に参加したプライドパレードの様子を、ジェンダー研究室の仲間や、スウェーデン留学に興味のある後輩たちに紹介するためにつくった動画です。撮影から編集まで、ひとりで手がけました。</p>
       </div>
     </article>
-    <div style="margin-top: 32px; padding-top: 28px; border-top: 1px solid #d6d9e8; display: flex; align-items: baseline; justify-content: space-between">
+    <div style="margin-top: 32px; padding-top: 19.5px; border-top: 1px solid #d6d9e8; display: flex; align-items: baseline; justify-content: space-between">
       <h3 style="margin: 0; font-weight: 700; font-size: 18px">イラスト</h3>
       <p style="margin: 0; font-size: 12px; color: #5d6070">タップで拡大表示</p>
     </div>
@@ -928,7 +931,7 @@ function update(){
   else intro.style.transform=`translateY(${-sh*H.k}px)`;
   hint.style.opacity=H.p>.03?0:1;
   // drawing starts as the light begins to stretch toward the words
-  if(!H.lit&&(H.k>((HERO_MODE==='center'||HERO_MODE==='left')&&innerWidth>760?.7:.08)||reduce||document.documentElement.classList.contains('seen'))){H.lit=true;motto.classList.add('on');}
+  if(!H.lit&&(H.k>((HERO_MODE==='center'||HERO_MODE==='left')&&innerWidth>760?.7:.08)||reduce||document.documentElement.classList.contains('seen'))&&(reduce||motto.getBoundingClientRect().bottom>0)){H.lit=true;motto.classList.add('on');}
   H.subs.forEach(f=>f());
 }
 // the words are drawn by themselves once the name is up, and the page scrolls on freely
