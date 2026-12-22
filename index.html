@@ -42,13 +42,13 @@ a{color:inherit}
 .menu #sec-products{padding-bottom:12px!important}
 /* PC exhibition list: one shared grid, so date-to-title, title-to-role and role-to-button are the same gap (--g) in every row */
 @supports(grid-template-columns:subgrid){
-.ex-list{--g:clamp(16px,calc(30vw - 276px),71px);display:grid;grid-template-columns:max-content minmax(0,max-content) minmax(calc(190px + var(--g)),max-content) max-content minmax(0,1fr)}
+.ex-list{--g:clamp(16px,calc(30vw - 281px),71px);display:grid;grid-template-columns:max-content minmax(0,max-content) minmax(calc(190px + var(--g)),max-content) max-content minmax(15px,1fr)}
 .ex-list>li{grid-column:1/-1;grid-template-columns:subgrid!important;column-gap:0!important;row-gap:24px}
 .ex-list>li>div:nth-child(-n+3){padding-right:var(--g)}
 .ex-list>li>div:nth-child(4){justify-self:start!important;align-items:flex-start!important}
 .ex-list .works{width:0;min-width:100%}
 .ex-list .proj-note{max-width:300px}
-@media(max-width:970px){.ex-list br{display:none}.ex-list .proj-note{max-width:190px}}
+@media(max-width:985px){.ex-list br{display:none}.ex-list .proj-note{max-width:190px}}
 }
 /* the coloured line to the first words: as far as the title is from the line, in every section */
 .menu #projects{--gap:17px;padding-top:16px}.menu #arts{--gap:19.5px}.menu #products{--gap:21px}.menu #profile{--gap:21.5px}
